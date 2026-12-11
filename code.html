@@ -94,7 +94,15 @@
       text-transform: uppercase;
       color: var(--gold);
       font-weight: 600;
-      margin-bottom: 18px;
+      margin-bottom: 10px;
+    }
+
+    .thanks-note {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      padding: 0 8px;
     }
 
     .card {
@@ -103,7 +111,7 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--gold-soft);
       border-radius: 24px;
-      padding: 36px 28px;
+      padding: 34px 26px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(245, 207, 107, 0.06);
       margin-bottom: 24px;
     }
@@ -120,11 +128,18 @@
 
     .fortune-text {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.75rem;
-      line-height: 1.4;
+      font-size: 1.72rem;
+      line-height: 1.38;
       font-weight: 600;
       color: var(--text-main);
-      margin-bottom: 26px;
+      margin-bottom: 16px;
+    }
+
+    .fortune-wisdom {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 24px;
     }
 
     .divider {
@@ -185,10 +200,12 @@
     </div>
 
     <p class="subtitle">Vánoční jarmark</p>
+    <p class="thanks-note">Děkujeme, že jsi podpořil/a dobrou věc na našem školním jarmarku. Kdykoli budeš mít náročný den, přilož mobil ke hvězdičce. 💛</p>
 
     <section class="card">
       <div class="quote-mark">“</div>
       <h1 class="fortune-text" id="fortuneText"></h1>
+      <p class="fortune-wisdom" id="fortuneWisdom"></p>
       <div class="divider"></div>
       <a href="https://www.pixelthoughts.co/app/pixelthoughts/meditate" target="_blank" rel="noopener noreferrer" class="btn-meditate">
         <span>✨</span>
@@ -203,115 +220,119 @@
 
   <script>
     const fortunes = {
-      "a7k": "Dnes nemusíš vyřešit všechno. Stačí jeden klidný nádech.",
-      "b3m": "I malé světlo umí v tmavé místnosti hodně změnit.",
-      "c9p": "Někdy je největší pokrok dovolit si na chvíli zpomalit.",
-      "d2x": "Někdo je moc rád, že tě dnes potkal.",
-      "e5w": "To, co uděláš pro druhé, se ti vrátí ve chvílích, kdy to budeš potřebovat.",
-      "f8n": "Máš v sobě víc síly, než se ti dneska možná zdá.",
-      "g4q": "Pošli své starosti na chvíli ke hvězdám a nech si jen to hezké.",
-      "h1r": "Tahle hvězdička ti připomíná, že i malé dobré skutky mají obrovskou váhu.",
-      "j6t": "Nemusíš být dnes dokonalý. Stačí, že tu jsi.",
-      "k9v": "Každý náročný den jednou skončí a vystřídá ho nový začátek.",
-      "m3z": "Usměj se na sebe – zvládl jsi už spoustu věcí, o kterých sis myslel, že nejdou.",
-      "n7b": "Tvoje laskavost dělá svět o kousek lepším místem.",
-      "p4d": "Zhluboka se nadechni. Všechno nemusí být hotové hned teď.",
-      "q8f": "I ta nejmenší hvězda září nejvíc, když je kolem tma.",
-      "r2h": "Dovol si dnes udělat něco jen pro svou vlastní radost.",
-      "s5j": "Nezapomeň, jak daleko už jsi došel od chvíle, kdy jsi začínal.",
-      "t9k": "Někdy stačí pět minut ticha, aby se v hlavě rozjasnilo.",
-      "v3n": "Jsi důležitější pro lidi kolem sebe, než si dokážeš představit.",
-      "w6p": "Starosti jsou jako mraky – přijdou, ale nikdy nezůstanou na obloze navždy.",
-      "x1s": "Dnešní den je nová stránka. Napiš na ni něco laskavého.",
-      "y4t": "Odpočinek není lenost, ale palivo pro další dny.",
-      "z8v": "Věci, ze kterých máš dnes těžkou hlavu, budou za rok jen vzpomínkou.",
-      "a2d": "Zastav se na vteřinu a všimni si jedné hezké věci kolem sebe.",
-      "b6g": "Tvá přítomnost je pro někoho tím nejhezčím dárkem.",
-      "c1j": "Nemusíš nést všechno na svých bedrech sám.",
-      "d5m": "I pomalý krok vpřed je pořád krok správným směrem.",
-      "e9q": "Důvěřuj si – poradíš si i s tím, co tě teprve čeká.",
-      "f3s": "Někdy je nejlepší odpovědí na spěch teplý čaj a klid.",
-      "g7w": "Když se podíváš na noční oblohu, vzpomeň si, že nejsi na světě sám.",
-      "h4y": "Chyby nejsou selhání, ale důkaz, že se učíš a zkoušíš nové věci.",
-      "j8b": "Tvoje energie je vzácná – šetři ji pro věci a lidi, na kterých záleží.",
-      "k2f": "Dnes je skvělý den na to být k sobě o něco hodnější.",
-      "m6h": "V každém dni se skrývá aspoň jeden malý důvod k úsměvu.",
-      "n1k": "Nemusíš mít odpovědi na všechny otázky hned dnes.",
-      "p9n": "Když nevíš kudy kam, udělej jen ten nejbližší malý krok.",
-      "q4r": "Tvé srdce ví víc, než kolik dokáže vymyslet ustaraná hlava.",
-      "r7t": "I obyčejné úterý nebo středa může přinést nečekanou radost.",
-      "s2w": "Dovol si pustit z rukou to, co stejně nemůžeš ovlivnit.",
-      "t6z": "Zasloužíš si stejnou trpělivost a laskavost, jakou dáváš druhým.",
-      "v9c": "Každá bouřka jednou přejde a vyčistí vzduch.",
-      "w3g": "Tvé nápady a pohled na svět mají svou jedinečnou hodnotu.",
-      "x8j": "Někdy stačí jen zavřít oči a třikrát se pomalu nadechnout.",
-      "y1m": "Radost se násobí ve chvíli, kdy ji s někým sdílíš.",
-      "z5p": "Neztrácej naději – ty nejlepší kapitoly často začínají nenápadně.",
-      "a9r": "Buď hrdý na všechny tiché bitvy, které jsi v sobě dokázal vyhrát.",
-      "b4t": "Svět nepotřebuje, abys byl bezchybný, ale abys byl opravdový.",
-      "c7w": "I krátká procházka dokáže vyvětrat těžké myšlenky.",
-      "d1z": "Někdo na tebe dnes myslí v dobrém.",
-      "e6c": "Uvolni ramena, narovnej záda a pusť napětí ven.",
-      "f2g": "To nejlepší často přichází ve chvíli, kdy přestaneš tlačit na pilu.",
-      "g9k": "Tvá trpělivost a vytrvalost přinesou ovoce, i když ho ještě nevidíš.",
-      "h5m": "Dnes máš plné právo říct „ne“ věcem, které ti berou klid.",
-      "j3q": "Každý nový den ti dává šanci začít znovu a lehčeji.",
-      "k7s": "Malé radosti všedního dne tvoří ve skutečnosti celý velký život.",
-      "m1v": "Neporovnávej svou cestu s ostatními – každý má své vlastní tempo.",
-      "n8x": "V tvém životě je víc dobra, než kolik ho stíháš v shonu vnímat.",
-      "p5b": "Děkujeme, že jsi svým nákupem pomohl dobré věci – ať se ti dobro vrátí.",
-      "q2d": "Někdy největší odvaha znamená přiznat si, že potřebuješ pauzu.",
-      "r6f": "Hvězdy nesvítí proto, aby soutěžily, ale aby ukazovaly cestu.",
-      "s9h": "Tvůj úsměv může dnes někomu zachránit celý den.",
-      "t4k": "Všechno má svůj čas – i věci, na které teď netrpělivě čekáš.",
-      "v1n": "Jsi dost dobrý přesně takový, jaký právě teď jsi.",
-      "w8q": "Nech minulost minulostí – dnes máš v rukou jen přítomný okamžik.",
-      "x3t": "I když je venku zima, lidská vřelost dokáže zahřát nejvíc.",
-      "y7v": "Poslouchej své tělo – když si říká o klid, dopřej mu ho.",
-      "z2y": "Kouzelné věci se dějí tehdy, když neztratíš dětskou zvědavost.",
-      "a4c": "Každý dobrý skutek zanechá ve světě stopu, která nezmizí.",
-      "b8f": "Dnes si dovol nemyslet na to, co všechno „musíš“.",
-      "c3h": "Tvé sny stojí za to, abys jim dal čas a prostor růst.",
-      "d9k": "Někdy stačí změnit úhel pohledu a problém se zmenší na polovinu.",
-      "e2m": "Jsi silnější než tvé pochyby a větší než tvé obavy.",
-      "f7p": "Vděčnost za maličkosti promění i obyčejný den ve svátek.",
-      "g1r": "Nespěchej – ani stromy nevyrostou za jedinou noc.",
-      "h6t": "Máš právo na klid v duši, i když kolem tebe vládne shon.",
-      "j4w": "Svět je bohatší o všechno, co do něj vkládáš se srdcem.",
-      "k8z": "Když se cítíš ztracený, vrať se k tomu, co ti dělá opravdovou radost.",
-      "m5c": "Nikdy nepodceňuj sílu jednoho milého slova.",
-      "n9f": "Dnešní starost zítra ztratí svou ostrost.",
-      "p3h": "Tvé úsilí má smysl, i když výsledky přicházejí potichu.",
-      "q7k": "Otevři okno, nadechni se čerstvého vzduchu a začni s čistou hlavou.",
-      "r1m": "Vánoční kouzlo není v dárcích, ale v laskavosti mezi lidmi.",
-      "s6p": "Dovol si být začátečníkem v čemkoli novém, do čeho se pustíš.",
-      "t2r": "Klid v hlavě začíná ve chvíli, kdy přestaneš bojovat se skutečností.",
-      "v8t": "Někdo si zrovna teď vzpomněl na hezkou chvíli s tebou.",
-      "w4w": "Tvá hodnota nezávisí na tom, kolik úkolů dnes stihneš splnit.",
-      "x9y": "I z malého semínka laskavosti může vyrůst velká radost.",
-      "y5b": "Dnes je dobrý den na to odpustit sobě i druhým.",
-      "z1d": "Světlo, které hledáš venku, nosíš už dávno v sobě.",
-      "a6g": "Zastav se, usměj se a poděkuj sobě za všechno, co zvládáš.",
-      "b2j": "Každý den přináší aspoň jednu malou příležitost udělat někomu radost.",
-      "c8m": "Nemusíš vědět, jak dopadne celý rok – stačí zvládnout dnešek.",
-      "d4p": "Tvá citlivost není slabost, ale dar rozumět druhým.",
-      "e7r": "Nech starosti odplout jako papírovou lodičku po proudu.",
-      "f1t": "Všechno, co potřebuješ k vnitřnímu klidu, máš už teď k dispozici.",
-      "g5w": "I v nejkratších zimních dnech se světlo vždycky vrací.",
-      "h9z": "Děkujeme, že jsi součástí příběhu, který pomáhá druhým.",
-      "j2c": "Buď trpělivý – i hvězdy potřebují tmu, aby mohly zazářit.",
-      "k6f": "Dnes si dovol radovat se z maličkostí bez jakéhokoli důvodu.",
-      "m9h": "Tvé kroky mají směr, i když mlha ještě neukázala celý obzor.",
-      "n4k": "Ať tě tahle hvězdička provází ve chvílích, kdy budeš potřebovat povzbudit."
+      "a7k": { text: "Někdy je největší pokrok dovolit si na chvíli zpomalit.", wisdom: "I hvězdy svítí nejlépe tehdy, když nikam nespěchají." },
+      "b3m": { text: "Dnes nemusíš vyřešit všechno. Stačí jeden klidný nádech.", wisdom: "Zbytek může počkat na chvíli, kdy budeš mít zase víc sil." },
+      "c9p": { text: "I malé světlo umí v tmavé místnosti hodně změnit.", wisdom: "Nikdy nevíš, komu zrovna dnes prosvětlíš celý den." },
+      "d2x": { text: "Někdo je moc rád, že tě dnes potkal.", wisdom: "Tvoje přítomnost má pro lidi kolem větší hodnotu, než tušíš." },
+      "e5w": { text: "To, co uděláš pro druhé, se ti vrátí ve chvílích, kdy to budeš potřebovat.", wisdom: "Dobro má tichou paměť a vždycky si najde cestu zpátky." },
+      "f8n": { text: "Máš v sobě víc síly, než se ti dneska možná zdá.", wisdom: "Vzpomeň si na všechny dny, o kterých sis myslel, že je nezvládneš." },
+      "g4q": { text: "Pošli své starosti na chvíli ke hvězdám a nech si jen to hezké.", wisdom: "Vesmír je dost velký na to, aby unesl to, co tě teď tíží." },
+      "h1r": { text: "Tahle hvězdička ti připomíná, že i malé dobré skutky mají obrovskou váhu.", wisdom: "Velké věci se vždycky skládají z drobných krůčků." },
+      "j6t": { text: "Nemusíš být dnes dokonalý. Stačí, že tu jsi.", wisdom: "I nedokonalý den může být dobrým dnem." },
+      "k9v": { text: "Každý náročný den jednou skončí a vystřídá ho nový začátek.", wisdom: "I ta nejdelší noc vždycky ustoupí rannímu světlu." },
+      "m3z": { text: "Usměj se na sebe – zvládl jsi už spoustu věcí, o kterých sis myslel, že nejdou.", wisdom: "Jsi mnohem dál, než kde jsi byl před rokem." },
+      "n7b": { text: "Tvoje laskavost dělá svět o kousek lepším místem.", wisdom: "I obyčejné milé slovo dokáže změnit někomu náladu." },
+      "p4d": { text: "Zhluboka se nadechni. Všechno nemusí být hotové hned teď.", wisdom: "Klid v hlavě je důležitější než odškrtnutý seznam úkolů." },
+      "q8f": { text: "I ta nejmenší hvězda září nejvíc, když je kolem tma.", wisdom: "Těžké chvíle ti často ukážou, jak silné světlo v sobě nosíš." },
+      "r2h": { text: "Dovol si dnes udělat něco jen pro svou vlastní radost.", wisdom: "Nemusíš si odpočinek ani radost nijak zasloužit." },
+      "s5j": { text: "Nezapomeň, jak daleko už jsi došel od chvíle, kdy jsi začínal.", wisdom: "Každá zkušenost tě posunula o krok blíž k sobě samému." },
+      "t9k": { text: "Někdy stačí pět minut ticha, aby se v hlavě rozjasnilo.", wisdom: "Vypni na chvilku okolní hluk a poslouchej jen svůj dech." },
+      "v3n": { text: "Jsi důležitější pro lidi kolem sebe, než si dokážeš představit.", wisdom: "Pro někoho jsi přesně tím důvodem, proč se dnes usmál." },
+      "w6p": { text: "Starosti jsou jako mraky – přijdou, ale nikdy nezůstanou na obloze navždy.", wisdom: "Modrá obloha je tam pořád, i když ji zrovna nevidíš." },
+      "x1s": { text: "Dnešní den je nová stránka. Napiš na ni něco laskavého.", wisdom: "Nemusí to být román – stačí jedna malá radost." },
+      "y4t": { text: "Odpočinek není lenost, ale palivo pro další dny.", wisdom: "I ten nejlepší motor potřebuje občas zastavit a vychladnout." },
+      "z8v": { text: "Věci, ze kterých máš dnes těžkou hlavu, budou za rok jen vzpomínkou.", wisdom: "Čas umí zmenšit i ty největší obavy na malou tečku." },
+      "a2d": { text: "Zastav se na vteřinu a všimni si jedné hezké věci kolem sebe.", wisdom: "Krása se často schovává v úplně obyčejných detailech." },
+      "b6g": { text: "Tvá přítomnost je pro někoho tím nejhezčím dárkem.", wisdom: "Nemusíš nic říkat ani dokazovat – stačí být nablízku." },
+      "c1j": { text: "Nemusíš nést všechno na svých bedrech sám.", wisdom: "Říct si o pomoc nebo si jen popovídat je známka odvahy." },
+      "d5m": { text: "I pomalý krok vpřed je pořád krok správným směrem.", wisdom: "Nezáleží na rychlosti, ale na tom, že se nevzdáváš." },
+      "e9q": { text: "Důvěřuj si – poradíš si i s tím, co tě teprve čeká.", wisdom: "Vždycky jsi nakonec našel cestu, i když to nejdřív nešlo." },
+      "f3s": { text: "Někdy je nejlepší odpovědí na spěch teplý čaj a klid.", wisdom: "Svět se nezboří, když si na čtvrt hodiny sedneš v tichu." },
+      "g7w": { text: "Když se podíváš na noční oblohu, vzpomeň si, že nejsi na světě sám.", wisdom: "Pod stejnými hvězdami teď někdo přeje něco hezkého i tobě." },
+      "h4y": { text: "Chyby nejsou selhání, ale důkaz, že se učíš a zkoušíš nové věci.", wisdom: "Nikdo se nenaučil chodit, aniž by občas zakopl." },
+      "j8b": { text: "Tvoje energie je vzácná – šetři ji pro věci a lidi, na kterých záleží.", wisdom: "Nemusíš reagovat na každou bouřku kolem sebe." },
+      "k2f": { text: "Dnes je skvělý den na to být k sobě o něco hodnější.", wisdom: "Mluv se sebou tak, jak bys mluvil se svým nejlepším kamarádem." },
+      "m6h": { text: "V každém dni se skrývá aspoň jeden malý důvod k úsměvu.", wisdom: "Někdy stačí písnička v rádiu nebo teplý paprsek slunce." },
+      "n1k": { text: "Nemusíš mít odpovědi na všechny otázky hned dnes.", wisdom: "Některé odpovědi dozrají samy, když jim dáš trochu času." },
+      "p9n": { text: "Když nevíš kudy kam, udělej jen ten nejbližší malý krok.", wisdom: "Cesta se ukáže vždycky o kousek dál, až vyrazíš." },
+      "q4r": { text: "Tvé srdce ví víc, než kolik dokáže vymyslet ustaraná hlava.", wisdom: "Ztiš na chvíli myšlenky a poslouchej, co ti dělá dobře." },
+      "r7t": { text: "I obyčejné úterý nebo středa může přinést nečekanou radost.", wisdom: "Ty nejlepší chvíle často přicházejí úplně neplánovaně." },
+      "s2w": { text: "Dovol si pustit z rukou to, co stejně nemůžeš ovlivnit.", wisdom: "Uvolníš tím místo pro věci, které změnit dokážeš." },
+      "t6z": { text: "Zasloužíš si stejnou trpělivost a laskavost, jakou dáváš druhým.", wisdom: "Nezapomínej v seznamu lidí, o které pečuješ, na sebe." },
+      "v9c": { text: "Každá bouřka jednou přejde a vyčistí vzduch.", wisdom: "Po dešti bývá obloha vždycky nejjasnější." },
+      "w3g": { text: "Tvé nápady a pohled na svět mají svou jedinečnou hodnotu.", wisdom: "Nikdo jiný nevidí svět přesně tvýma očima." },
+      "x8j": { text: "Někdy stačí jen zavřít oči a třikrát se pomalu nadechnout.", wisdom: "Tvůj dech je kotva, kterou máš vždycky u sebe." },
+      "y1m": { text: "Radost se násobí ve chvíli, kdy ji s někým sdílíš.", wisdom: "Pošli dnes krátkou zprávu někomu, na kom ti záleží." },
+      "z5p": { text: "Neztrácej naději – ty nejlepší kapitoly často začínají nenápadně.", wisdom: "To, co dnes vypadá jako konec, může být začátek něčeho lepšího." },
+      "a9r": { text: "Buď hrdý na všechny tiché bitvy, které jsi v sobě dokázal vyhrát.", wisdom: "Ostatní je možná nevidí, ale ty víš, kolik síly stály." },
+      "b4t": { text: "Svět nepotřebuje, abys byl bezchybný, ale abys byl opravdový.", wisdom: "Právě tvoje lidskost tě dělá jedinečným." },
+      "c7w": { text: "I krátká procházka dokáže vyvětrat těžké myšlenky.", wisdom: "Čerstvý vzduch a pohyb umí změnit pohled na věc během pár minut." },
+      "d1z": { text: "Někdo na tebe dnes myslí v dobrém.", wisdom: "I když jste zrovna daleko, dobré myšlenky cestu znají." },
+      "e6c": { text: "Uvolni ramena, narovnej záda a pusť napětí ven.", wisdom: "Tvoje tělo si zaslouží na chvíli vydechnout." },
+      "f2g": { text: "To nejlepší často přichází ve chvíli, kdy přestaneš tlačit na pilu.", wisdom: "Nech věci plynout jejich vlastním tempem." },
+      "g9k": { text: "Tvá trpělivost a vytrvalost přinesou ovoce, i když ho ještě nevidíš.", wisdom: "Pod zemí klíčí semínko dlouho předtím, než vyroste květ." },
+      "h5m": { text: "Dnes máš plné právo říct „ne“ věcem, které ti berou klid.", wisdom: "Chránit svůj vlastní čas není sobecké, ale zdravé." },
+      "j3q": { text: "Každý nový den ti dává šanci začít znovu a lehčeji.", wisdom: "Včerejšek už skončil – dnes máš čistý štít." },
+      "k7s": { text: "Malé radosti všedního dne tvoří ve skutečnosti celý velký život.", wisdom: "Vychutnej si tenhle okamžik takový, jaký je." },
+      "m1v": { text: "Neporovnávej svou cestu s ostatními – každý má své vlastní tempo.", wisdom: "Hvězdy také vycházejí každá v jinou hodinu." },
+      "n8x": { text: "V tvém životě je víc dobra, než kolik ho stíháš v shonu vnímat.", wisdom: "Zpomal na minutu a zkus si vzpomenout na tři věci, za které jsi vděčný." },
+      "p5b": { text: "Děkujeme, že jsi svým nákupem pomohl dobré věci – ať se ti dobro vrátí.", wisdom: "Každá pomoc má smysl a mění svět k lepšímu." },
+      "q2d": { text: "Někdy největší odvaha znamená přiznat si, že potřebuješ pauzu.", wisdom: "Zastavit se včas je projevem moudrosti, ne slabosti." },
+      "r6f": { text: "Hvězdy nesvítí proto, aby soutěžily, ale aby ukazovaly cestu.", wisdom: "Stačí, když budeš svítit svým vlastním způsobem." },
+      "s9h": { text: "Tvůj úsměv může dnes někomu zachránit celý den.", wisdom: "Je to ten nejjednodušší dárek, který nic nestojí." },
+      "t4k": { text: "Všechno má svůj čas – i věci, na které teď netrpělivě čekáš.", wisdom: "Důvěřuj načasování svého života." },
+      "v1n": { text: "Jsi dost dobrý přesně takový, jaký právě teď jsi.", wisdom: "Nemusíš se měnit, abys měl hodnotu." },
+      "w8q": { text: "Nech minulost minulostí – dnes máš v rukou jen přítomný okamžik.", wisdom: "Právě teď se píše to nejdůležitější." },
+      "x3t": { text: "I když je venku zima, lidská vřelost dokáže zahřát nejvíc.", wisdom: "Buď dnes tím, kdo přinese trochu tepla ostatním." },
+      "y7v": { text: "Poslouchej své tělo – když si říká o klid, dopřej mu ho.", wisdom: "Je to jediný domov, ve kterém budeš žít celý život." },
+      "z2y": { text: "Kouzelné věci se dějí tehdy, když neztratíš dětskou zvědavost.", wisdom: "Dívej se kolem sebe s otevřenýma očima i srdcem." },
+      "a4c": { text: "Každý dobrý skutek zanechá ve světě stopu, která nezmizí.", wisdom: "I drobná pomoc dokáže spustit řetěz dalších dobrých věcí." },
+      "b8f": { text: "Dnes si dovol nemyslet na to, co všechno „musíš“.", wisdom: "Místo povinností si vyber jednu věc, kterou prostě chceš." },
+      "c3h": { text: "Tvé sny stojí za to, abys jim dal čas a prostor růst.", wisdom: "I ty nejvyšší stromy začínaly jako nenápadný výhonek." },
+      "d9k": { text: "Někdy stačí změnit úhel pohledu a problém se zmenší na polovinu.", wisdom: "Poodstup o krok dál, ať uvidíš celý obraz." },
+      "e2m": { text: "Jsi silnější než tvé pochyby a větší než tvé obavy.", wisdom: "Strach má jen takovou moc, jakou mu sám dovolíš." },
+      "f7p": { text: "Vděčnost za maličkosti promění i obyčejný den ve svátek.", wisdom: "Kdo umí ocenit malé věci, má radost každý den." },
+      "g1r": { text: "Nespěchej – ani stromy nevyrostou za jedinou noc.", wisdom: "Všechno, co má vydržet, potřebuje čas zapustit kořeny." },
+      "h6t": { text: "Máš právo na klid v duši, i když kolem tebe vládne shon.", wisdom: "Nemusíš naskakovat do cizího spěchu." },
+      "j4w": { text: "Svět je bohatší o všechno, co do něj vkládáš se srdcem.", wisdom: "Upřímnost a zájem jsou vzácnější než cokoli jiného." },
+      "k8z": { text: "Když se cítíš ztracený, vrať se k tomu, co ti dělá opravdovou radost.", wisdom: "Radost je ten nejspolehlivější kompas." },
+      "m5c": { text: "Nikdy nepodceňuj sílu jednoho milého slova.", wisdom: "Někdo si ho může pamatovat ještě dlouhé roky." },
+      "n9f": { text: "Dnešní starost zítra ztratí svou ostrost.", wisdom: "Vyspi se na to – ráno bývá moudřejší večera." },
+      "p3h": { text: "Tvé úsilí má smysl, i když výsledky přicházejí potichu.", wisdom: "Každá hodina práce a snahy se počítá." },
+      "q7k": { text: "Otevři okno, nadechni se čerstvého vzduchu a začni s čistou hlavou.", wisdom: "Každý nádech je malý nový začátek." },
+      "r1m": { text: "Vánoční kouzlo není v dárcích, ale v laskavosti mezi lidmi.", wisdom: "A přesně tu jsi dnes pomohl poslat dál." },
+      "s6p": { text: "Dovol si být začátečníkem v čemkoli novém, do čeho se pustíš.", wisdom: "Každý mistr byl na začátku jen zvědavý student." },
+      "t2r": { text: "Klid v hlavě začíná ve chvíli, kdy přestaneš bojovat se skutečností.", wisdom: "Přijmi dnešek takový, jaký je, a udělej z něj to nejlepší." },
+      "v8t": { text: "Někdo si zrovna teď vzpomněl na hezkou chvíli s tebou.", wisdom: "Vzpomínky, které vytváříš s druhými, hřejí na dálku." },
+      "w4w": { text: "Tvá hodnota nezávisí na tom, kolik úkolů dnes stihneš splnit.", wisdom: "Nejsi stroj na výkon, jsi člověk." },
+      "x9y": { text: "I z malého semínka laskavosti může vyrůst velká radost.", wisdom: "Děkujeme, že jsi jedno takové dnes zasel." },
+      "y5b": { text: "Dnes je dobrý den na to odpustit sobě i druhým.", wisdom: "Odpustit znamená odložit těžký batoh, který už nemusíš nosit." },
+      "z1d": { text: "Světlo, které hledáš venku, nosíš už dávno v sobě.", wisdom: "Stačí mu jen dovolit, aby občas prosvítilo ven." },
+      "a6g": { text: "Zastav se, usměj se a poděkuj sobě za všechno, co zvládáš.", wisdom: "Zasloužíš si uznání i sám od sebe." },
+      "b2j": { text: "Každý den přináší aspoň jednu malou příležitost udělat někomu radost.", wisdom: "Někdy stačí jen podržet dveře nebo se mile usmát." },
+      "c8m": { text: "Nemusíš vědět, jak dopadne celý rok – stačí zvládnout dnešek.", wisdom: "Život se žije po jednotlivých dnech, ne najednou." },
+      "d4p": { text: "Tvá citlivost není slabost, ale dar rozumět druhým.", wisdom: "Právě díky ní dokážeš být oporou, když je třeba." },
+      "e7r": { text: "Nech starosti odplout jako papírovou lodičku po proudu.", wisdom: "Nemusíš se držet myšlenek, které ti nepřinášejí klid." },
+      "f1t": { text: "Všechno, co potřebuješ k vnitřnímu klidu, máš už teď k dispozici.", wisdom: "Stačí se na chvíli ztišit a vrátit se k sobě." },
+      "g5w": { text: "I v nejkratších zimních dnech se světlo vždycky vrací.", wisdom: "Po každém slunovratu začíná být zase o kousek víc světla." },
+      "h9z": { text: "Děkujeme, že jsi součástí příběhu, který pomáhá druhým.", wisdom: "Společně dokážeme víc, než by kdo čekal." },
+      "j2c": { text: "Buď trpělivý – i hvězdy potřebují tmu, aby mohly zazářit.", wisdom: "I těžší období má v tvém příběhu své místo." },
+      "k6f": { text: "Dnes si dovol radovat se z maličkostí bez jakéhokoli důvodu.", wisdom: "Radost nepotřebuje zvláštní příležitost." },
+      "m9h": { text: "Tvé kroky mají směr, i když mlha ještě neukázala celý obzor.", wisdom: "Jdi dál krok za krokem, cesta se před tebou otevře." },
+      "n4k": { text: "Ať tě tahle hvězdička provází ve chvílích, kdy budeš potřebovat povzbudit.", wisdom: "Kdykoli budeš chtít, připomene ti, že v tom nejsi sám." }
     };
 
     const params = new URLSearchParams(window.location.search);
     const id = (params.get('id') || '').toLowerCase().trim();
-    const fallback = "Pošli své starosti na chvíli ke hvězdám a nech si jen to hezké.";
+    const fallback = {
+      text: "Někdy je největší pokrok dovolit si na chvíli zpomalit.",
+      wisdom: "I hvězdy svítí nejlépe tehdy, když nikam nespěchají."
+    };
 
-    document.getElementById('fortuneText').textContent = fortunes[id] || fallback;
+    const current = fortunes[id] || fallback;
+    document.getElementById('fortuneText').textContent = current.text;
+    document.getElementById('fortuneWisdom').textContent = current.wisdom;
 
-    // Vygenerování jemných blikajících hvězdiček na pozadí
     const starsContainer = document.getElementById('stars');
     const starCount = 55;
     for (let i = 0; i < starCount; i++) {
