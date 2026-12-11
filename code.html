@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vánoční jarmark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #070b19;
+      --bg-bottom: #121b38;
+      --gold: #f5cf6b;
+      --gold-soft: rgba(245, 207, 107, 0.25);
+      --card-bg: rgba(16, 24, 52, 0.72);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at 50% 15%, #1b2856 0%, var(--bg-top) 75%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: twinkle var(--dur, 4s) ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.9); }
+      50% { opacity: 0.95; transform: scale(1.2); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+      animation: fadeUp 0.8s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .star-emblem {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 18px rgba(245, 207, 107, 0.55));
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--gold-soft);
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(245, 207, 107, 0.06);
+      margin-bottom: 24px;
+    }
+
+    .quote-mark {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 3.2rem;
+      line-height: 0.6;
+      color: var(--gold);
+      opacity: 0.7;
+      margin-bottom: 12px;
+      user-select: none;
+    }
+
+    .fortune-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      line-height: 1.4;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 26px;
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 24px;
+    }
+
+    .btn-meditate {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f7d77e 0%, #e4b446 100%);
+      color: #0b1024;
+      font-weight: 600;
+      font-size: 0.98rem;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(245, 207, 107, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-meditate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(245, 207, 107, 0.45);
+    }
+
+    .btn-meditate:active {
+      transform: translateY(0);
+    }
+
+    .footer {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <main class="container">
+    <div class="star-emblem" aria-hidden="true">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 4L39.6 21.8L58.8 23.6L44.3 36.3L48.6 55.2L32 45.3L15.4 55.2L19.7 36.3L5.2 23.6L24.4 21.8L32 4Z" fill="url(#starGrad)" stroke="#FFF3C4" stroke-width="1.5" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="starGrad" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FFF0B8"/>
+            <stop offset="0.5" stop-color="#F5CF6B"/>
+            <stop offset="1" stop-color="#D49B2A"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <p class="subtitle">Vánoční jarmark</p>
+
+    <section class="card">
+      <div class="quote-mark">“</div>
+      <h1 class="fortune-text" id="fortuneText"></h1>
+      <div class="divider"></div>
+      <a href="https://www.pixelthoughts.co/app/pixelthoughts/meditate" target="_blank" rel="noopener noreferrer" class="btn-meditate">
+        <span>✨</span>
+        <span>Pošli starost ke hvězdám</span>
+      </a>
+    </section>
+
+    <footer class="footer">
+      Vytvořeno s radostí pro vánoční jarmark
+    </footer>
+  </main>
+
+  <script>
+    const fortunes = {
+      "a7k": "Dnes nemusíš vyřešit všechno. Stačí jeden klidný nádech.",
+      "b3m": "I malé světlo umí v tmavé místnosti hodně změnit.",
+      "c9p": "Někdy je největší pokrok dovolit si na chvíli zpomalit.",
+      "d2x": "Někdo je moc rád, že tě dnes potkal.",
+      "e5w": "To, co uděláš pro druhé, se ti vrátí ve chvílích, kdy to budeš potřebovat.",
+      "f8n": "Máš v sobě víc síly, než se ti dneska možná zdá.",
+      "g4q": "Pošli své starosti na chvíli ke hvězdám a nech si jen to hezké.",
+      "h1r": "Tahle hvězdička ti připomíná, že i malé dobré skutky mají obrovskou váhu.",
+      "j6t": "Nemusíš být dnes dokonalý. Stačí, že tu jsi.",
+      "k9v": "Každý náročný den jednou skončí a vystřídá ho nový začátek.",
+      "m3z": "Usměj se na sebe – zvládl jsi už spoustu věcí, o kterých sis myslel, že nejdou.",
+      "n7b": "Tvoje laskavost dělá svět o kousek lepším místem.",
+      "p4d": "Zhluboka se nadechni. Všechno nemusí být hotové hned teď.",
+      "q8f": "I ta nejmenší hvězda září nejvíc, když je kolem tma.",
+      "r2h": "Dovol si dnes udělat něco jen pro svou vlastní radost.",
+      "s5j": "Nezapomeň, jak daleko už jsi došel od chvíle, kdy jsi začínal.",
+      "t9k": "Někdy stačí pět minut ticha, aby se v hlavě rozjasnilo.",
+      "v3n": "Jsi důležitější pro lidi kolem sebe, než si dokážeš představit.",
+      "w6p": "Starosti jsou jako mraky – přijdou, ale nikdy nezůstanou na obloze navždy.",
+      "x1s": "Dnešní den je nová stránka. Napiš na ni něco laskavého.",
+      "y4t": "Odpočinek není lenost, ale palivo pro další dny.",
+      "z8v": "Věci, ze kterých máš dnes těžkou hlavu, budou za rok jen vzpomínkou.",
+      "a2d": "Zastav se na vteřinu a všimni si jedné hezké věci kolem sebe.",
+      "b6g": "Tvá přítomnost je pro někoho tím nejhezčím dárkem.",
+      "c1j": "Nemusíš nést všechno na svých bedrech sám.",
+      "d5m": "I pomalý krok vpřed je pořád krok správným směrem.",
+      "e9q": "Důvěřuj si – poradíš si i s tím, co tě teprve čeká.",
+      "f3s": "Někdy je nejlepší odpovědí na spěch teplý čaj a klid.",
+      "g7w": "Když se podíváš na noční oblohu, vzpomeň si, že nejsi na světě sám.",
+      "h4y": "Chyby nejsou selhání, ale důkaz, že se učíš a zkoušíš nové věci.",
+      "j8b": "Tvoje energie je vzácná – šetři ji pro věci a lidi, na kterých záleží.",
+      "k2f": "Dnes je skvělý den na to být k sobě o něco hodnější.",
+      "m6h": "V každém dni se skrývá aspoň jeden malý důvod k úsměvu.",
+      "n1k": "Nemusíš mít odpovědi na všechny otázky hned dnes.",
+      "p9n": "Když nevíš kudy kam, udělej jen ten nejbližší malý krok.",
+      "q4r": "Tvé srdce ví víc, než kolik dokáže vymyslet ustaraná hlava.",
+      "r7t": "I obyčejné úterý nebo středa může přinést nečekanou radost.",
+      "s2w": "Dovol si pustit z rukou to, co stejně nemůžeš ovlivnit.",
+      "t6z": "Zasloužíš si stejnou trpělivost a laskavost, jakou dáváš druhým.",
+      "v9c": "Každá bouřka jednou přejde a vyčistí vzduch.",
+      "w3g": "Tvé nápady a pohled na svět mají svou jedinečnou hodnotu.",
+      "x8j": "Někdy stačí jen zavřít oči a třikrát se pomalu nadechnout.",
+      "y1m": "Radost se násobí ve chvíli, kdy ji s někým sdílíš.",
+      "z5p": "Neztrácej naději – ty nejlepší kapitoly často začínají nenápadně.",
+      "a9r": "Buď hrdý na všechny tiché bitvy, které jsi v sobě dokázal vyhrát.",
+      "b4t": "Svět nepotřebuje, abys byl bezchybný, ale abys byl opravdový.",
+      "c7w": "I krátká procházka dokáže vyvětrat těžké myšlenky.",
+      "d1z": "Někdo na tebe dnes myslí v dobrém.",
+      "e6c": "Uvolni ramena, narovnej záda a pusť napětí ven.",
+      "f2g": "To nejlepší často přichází ve chvíli, kdy přestaneš tlačit na pilu.",
+      "g9k": "Tvá trpělivost a vytrvalost přinesou ovoce, i když ho ještě nevidíš.",
+      "h5m": "Dnes máš plné právo říct „ne“ věcem, které ti berou klid.",
+      "j3q": "Každý nový den ti dává šanci začít znovu a lehčeji.",
+      "k7s": "Malé radosti všedního dne tvoří ve skutečnosti celý velký život.",
+      "m1v": "Neporovnávej svou cestu s ostatními – každý má své vlastní tempo.",
+      "n8x": "V tvém životě je víc dobra, než kolik ho stíháš v shonu vnímat.",
+      "p5b": "Děkujeme, že jsi svým nákupem pomohl dobré věci – ať se ti dobro vrátí.",
+      "q2d": "Někdy největší odvaha znamená přiznat si, že potřebuješ pauzu.",
+      "r6f": "Hvězdy nesvítí proto, aby soutěžily, ale aby ukazovaly cestu.",
+      "s9h": "Tvůj úsměv může dnes někomu zachránit celý den.",
+      "t4k": "Všechno má svůj čas – i věci, na které teď netrpělivě čekáš.",
+      "v1n": "Jsi dost dobrý přesně takový, jaký právě teď jsi.",
+      "w8q": "Nech minulost minulostí – dnes máš v rukou jen přítomný okamžik.",
+      "x3t": "I když je venku zima, lidská vřelost dokáže zahřát nejvíc.",
+      "y7v": "Poslouchej své tělo – když si říká o klid, dopřej mu ho.",
+      "z2y": "Kouzelné věci se dějí tehdy, když neztratíš dětskou zvědavost.",
+      "a4c": "Každý dobrý skutek zanechá ve světě stopu, která nezmizí.",
+      "b8f": "Dnes si dovol nemyslet na to, co všechno „musíš“.",
+      "c3h": "Tvé sny stojí za to, abys jim dal čas a prostor růst.",
+      "d9k": "Někdy stačí změnit úhel pohledu a problém se zmenší na polovinu.",
+      "e2m": "Jsi silnější než tvé pochyby a větší než tvé obavy.",
+      "f7p": "Vděčnost za maličkosti promění i obyčejný den ve svátek.",
+      "g1r": "Nespěchej – ani stromy nevyrostou za jedinou noc.",
+      "h6t": "Máš právo na klid v duši, i když kolem tebe vládne shon.",
+      "j4w": "Svět je bohatší o všechno, co do něj vkládáš se srdcem.",
+      "k8z": "Když se cítíš ztracený, vrať se k tomu, co ti dělá opravdovou radost.",
+      "m5c": "Nikdy nepodceňuj sílu jednoho milého slova.",
+      "n9f": "Dnešní starost zítra ztratí svou ostrost.",
+      "p3h": "Tvé úsilí má smysl, i když výsledky přicházejí potichu.",
+      "q7k": "Otevři okno, nadechni se čerstvého vzduchu a začni s čistou hlavou.",
+      "r1m": "Vánoční kouzlo není v dárcích, ale v laskavosti mezi lidmi.",
+      "s6p": "Dovol si být začátečníkem v čemkoli novém, do čeho se pustíš.",
+      "t2r": "Klid v hlavě začíná ve chvíli, kdy přestaneš bojovat se skutečností.",
+      "v8t": "Někdo si zrovna teď vzpomněl na hezkou chvíli s tebou.",
+      "w4w": "Tvá hodnota nezávisí na tom, kolik úkolů dnes stihneš splnit.",
+      "x9y": "I z malého semínka laskavosti může vyrůst velká radost.",
+      "y5b": "Dnes je dobrý den na to odpustit sobě i druhým.",
+      "z1d": "Světlo, které hledáš venku, nosíš už dávno v sobě.",
+      "a6g": "Zastav se, usměj se a poděkuj sobě za všechno, co zvládáš.",
+      "b2j": "Každý den přináší aspoň jednu malou příležitost udělat někomu radost.",
+      "c8m": "Nemusíš vědět, jak dopadne celý rok – stačí zvládnout dnešek.",
+      "d4p": "Tvá citlivost není slabost, ale dar rozumět druhým.",
+      "e7r": "Nech starosti odplout jako papírovou lodičku po proudu.",
+      "f1t": "Všechno, co potřebuješ k vnitřnímu klidu, máš už teď k dispozici.",
+      "g5w": "I v nejkratších zimních dnech se světlo vždycky vrací.",
+      "h9z": "Děkujeme, že jsi součástí příběhu, který pomáhá druhým.",
+      "j2c": "Buď trpělivý – i hvězdy potřebují tmu, aby mohly zazářit.",
+      "k6f": "Dnes si dovol radovat se z maličkostí bez jakéhokoli důvodu.",
+      "m9h": "Tvé kroky mají směr, i když mlha ještě neukázala celý obzor.",
+      "n4k": "Ať tě tahle hvězdička provází ve chvílích, kdy budeš potřebovat povzbudit."
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const id = (params.get('id') || '').toLowerCase().trim();
+    const fallback = "Pošli své starosti na chvíli ke hvězdám a nech si jen to hezké.";
+
+    document.getElementById('fortuneText').textContent = fortunes[id] || fallback;
+
+    // Vygenerování jemných blikajících hvězdiček na pozadí
+    const starsContainer = document.getElementById('stars');
+    const starCount = 55;
+    for (let i = 0; i < starCount; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = Math.random() * 2.4 + 1;
+      star.style.width = `${size}px`;
+      star.style.height = `${size}px`;
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.setProperty('--dur', `${(Math.random() * 4 + 2.5).toFixed(1)}s`);
+      star.style.animationDelay = `${(Math.random() * 4).toFixed(1)}s`;
+      starsContainer.appendChild(star);
+    }
+  </script>
+</body>
+</html>
